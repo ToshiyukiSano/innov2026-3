@@ -105,8 +105,44 @@ Wi-Fi は、本体で接続済みの前提です。
 - 公開ブローカーには、誰でも接続できます。講座用の文字列だけを送ってください。
 - 確認できたら、本体をリセット（電源を入れ直す）して、送信を止めてください。
 
+## 発展・講師用のサンプル
+
+### トピックの決まり
+
+| 用途 | トピック | 内容 |
+|---|---|---|
+| 受信の練習（この実習） | `innov2026-3/pNN/test` | `hello: 番号` |
+| 呼出 | `innov2026-3/pNN/call` | `ON`／`OFF` |
+| ランプ（講師機①） | `innov2026-3/relay01/ch1/set`〜`ch4/set` | `ON`／`OFF`（保持しない） |
+| ランプ（講師機②） | `innov2026-3/relay02/ch1/set`〜`ch4/set` | `ON`／`OFF`（保持しない） |
+
+担当ランプ：p01→relay01/ch1、p02→relay01/ch2、p03→relay01/ch3、p04→relay02/ch1、p05→relay02/ch2
+
+### Node-RED のフロー（`node-red` フォルダー）
+
+| ファイル | 内容 |
+|---|---|
+| [01_receive_hello.json](node-red/01_receive_hello.json) | この実習の受信フロー（`mqtt in` → `debug`）。トピックの `p01` を自分の番号に変える |
+| [02_lamp_on_off.json](node-red/02_lamp_on_off.json) | `inject`（ON／OFF）→ `mqtt out` で担当のランプを操作。トピックを自分の担当ランプに変える |
+| [03_call_router_teacher.json](node-red/03_call_router_teacher.json) | 講師PC用。全員の呼出 `innov2026-3/+/call` を受け、担当ランプのトピックに振り分けて送る。試し用の `inject` 付き |
+
+読み込み方：Node-RED の右上のメニュー（≡）→［読み込み］→ ファイルの中身を貼り付ける（またはファイルを選ぶ）→［読み込み］→［デプロイ］。
+
+どのフローにも、ブローカー設定「会場実習」（`mqtt.m5stack.com`・1883・TLSなし・ユーザー名とパスワードなし）が入っています。2本目以降を読み込んで「すでにある」と表示されたときは、既存のものをそのまま使ってかまいません。
+
+### 講師機（M5StickC＋4Relay）のブロック（`teacher` フォルダー）
+
+| ファイル | 内容 |
+|---|---|
+| [02_relay_receiver_relay01.m5f](teacher/02_relay_receiver_relay01.m5f) | 講師機①。`innov2026-3/relay01/ch1/set`〜`ch4/set` を購読し、`ON` でそのCHのリレーを入れ、`OFF` で切る |
+| [02_relay_receiver_relay02.m5f](teacher/02_relay_receiver_relay02.m5f) | 講師機②。`relay02` の同じ内容 |
+
+使い方：4Relay ユニットを M5StickC の Grove ポート（ポートA）につなぎ、UIFlow 1 の［開く］で読み込んで［Run］。画面に `relay01 ready` と出たら受信の準備完了で、指示が届くと `CH1 ON` などと表示します。クライアントIDは `innov2026-3-relay01-m5`／`innov2026-3-relay02-m5` で、受講者の機器と重なりません。
+
 ## ファイル
 
 | ファイル | 内容 |
 |---|---|
 | [01_mqtt_publish.m5f](01_mqtt_publish.m5f) | M5StickC（UIFlow 1）用のブロックのプロジェクト。UIFlow 1 の［開く］で読み込み、`PARTICIPANT` だけを変えて使う |
+| [node-red/](node-red) | Node-RED のフロー例（受信・ランプ操作・講師PCの振り分け） |
+| [teacher/](teacher) | 講師機（M5StickC＋4Relay）のブロックのプロジェクト |

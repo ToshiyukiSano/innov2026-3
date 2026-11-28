@@ -1,0 +1,88 @@
+[
+  {
+    "id": "t01",
+    "type": "tab",
+    "label": "01 helloを受信",
+    "disabled": false,
+    "info": "p01 を自分の番号に変えてからデプロイする。"
+  },
+  {
+    "id": "c01",
+    "type": "comment",
+    "z": "t01",
+    "name": "トピックの p01 を自分の番号に変える",
+    "info": "",
+    "x": 210,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "i01",
+    "type": "mqtt in",
+    "z": "t01",
+    "name": "",
+    "topic": "innov2026-3/p01/test",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "bk_venue",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 100,
+    "wires": [
+      [
+        "d01"
+      ]
+    ]
+  },
+  {
+    "id": "d01",
+    "type": "debug",
+    "z": "t01",
+    "name": "受信の確認",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 450,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "bk_venue",
+    "type": "mqtt-broker",
+    "name": "会場実習",
+    "broker": "mqtt.m5stack.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]

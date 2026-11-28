@@ -1,0 +1,118 @@
+[
+  {
+    "id": "t02",
+    "type": "tab",
+    "label": "02 ランプを操作",
+    "disabled": false,
+    "info": "mqtt out のトピックを、自分の担当ランプに変える。保持（Retain）はしない。"
+  },
+  {
+    "id": "c02",
+    "type": "comment",
+    "z": "t02",
+    "name": "p01→relay01/ch1 … 自分の担当ランプのトピックにする",
+    "info": "p01→relay01/ch1、p02→relay01/ch2、p03→relay01/ch3、p04→relay02/ch1、p05→relay02/ch2",
+    "x": 260,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "j01",
+    "type": "inject",
+    "z": "t02",
+    "name": "ON",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "ON",
+    "payloadType": "str",
+    "x": 130,
+    "y": 100,
+    "wires": [
+      [
+        "o01"
+      ]
+    ]
+  },
+  {
+    "id": "j02",
+    "type": "inject",
+    "z": "t02",
+    "name": "OFF",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "OFF",
+    "payloadType": "str",
+    "x": 130,
+    "y": 160,
+    "wires": [
+      [
+        "o01"
+      ]
+    ]
+  },
+  {
+    "id": "o01",
+    "type": "mqtt out",
+    "z": "t02",
+    "name": "ランプへ（保持しない）",
+    "topic": "innov2026-3/relay01/ch1/set",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bk_venue",
+    "x": 420,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "bk_venue",
+    "type": "mqtt-broker",
+    "name": "会場実習",
+    "broker": "mqtt.m5stack.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]

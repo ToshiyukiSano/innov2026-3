@@ -1,0 +1,476 @@
+[
+  {
+    "id": "t03",
+    "type": "tab",
+    "label": "03 呼出を担当ランプへ振り分け（講師PC）",
+    "disabled": false,
+    "info": "受講者の呼出 innov2026-3/pNN/call を、担当ランプ innov2026-3/relayNN/chN/set へ。"
+  },
+  {
+    "id": "c03",
+    "type": "comment",
+    "z": "t03",
+    "name": "講師PC用：受講者の呼出（ON／OFF）を担当ランプへ",
+    "info": "",
+    "x": 230,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "i03",
+    "type": "mqtt in",
+    "z": "t03",
+    "name": "",
+    "topic": "innov2026-3/+/call",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "bk_venue",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 200,
+    "wires": [
+      [
+        "s03",
+        "d03a"
+      ]
+    ]
+  },
+  {
+    "id": "s03",
+    "type": "switch",
+    "z": "t03",
+    "name": "誰の呼出か",
+    "property": "topic",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "innov2026-3/p01/call",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "innov2026-3/p02/call",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "innov2026-3/p03/call",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "innov2026-3/p04/call",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "innov2026-3/p05/call",
+        "vt": "str"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 5,
+    "x": 370,
+    "y": 200,
+    "wires": [
+      [
+        "g01"
+      ],
+      [
+        "g02"
+      ],
+      [
+        "g03"
+      ],
+      [
+        "g04"
+      ],
+      [
+        "g05"
+      ]
+    ]
+  },
+  {
+    "id": "g01",
+    "type": "change",
+    "z": "t03",
+    "name": "→ relay01/ch1",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "innov2026-3/relay01/ch1/set",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 590,
+    "y": 100,
+    "wires": [
+      [
+        "o03",
+        "d03b"
+      ]
+    ]
+  },
+  {
+    "id": "g02",
+    "type": "change",
+    "z": "t03",
+    "name": "→ relay01/ch2",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "innov2026-3/relay01/ch2/set",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 590,
+    "y": 140,
+    "wires": [
+      [
+        "o03",
+        "d03b"
+      ]
+    ]
+  },
+  {
+    "id": "g03",
+    "type": "change",
+    "z": "t03",
+    "name": "→ relay01/ch3",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "innov2026-3/relay01/ch3/set",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 590,
+    "y": 180,
+    "wires": [
+      [
+        "o03",
+        "d03b"
+      ]
+    ]
+  },
+  {
+    "id": "g04",
+    "type": "change",
+    "z": "t03",
+    "name": "→ relay02/ch1",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "innov2026-3/relay02/ch1/set",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 590,
+    "y": 220,
+    "wires": [
+      [
+        "o03",
+        "d03b"
+      ]
+    ]
+  },
+  {
+    "id": "g05",
+    "type": "change",
+    "z": "t03",
+    "name": "→ relay02/ch2",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "innov2026-3/relay02/ch2/set",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 590,
+    "y": 260,
+    "wires": [
+      [
+        "o03",
+        "d03b"
+      ]
+    ]
+  },
+  {
+    "id": "o03",
+    "type": "mqtt out",
+    "z": "t03",
+    "name": "ランプへ（保持しない）",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "bk_venue",
+    "x": 850,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "d03a",
+    "type": "debug",
+    "z": "t03",
+    "name": "届いた呼出",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 380,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "d03b",
+    "type": "debug",
+    "z": "t03",
+    "name": "ランプへの指示",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 840,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "c03b",
+    "type": "comment",
+    "z": "t03",
+    "name": "試し：呼出を手で作る（ランプにも送られる）",
+    "info": "",
+    "x": 210,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "k01",
+    "type": "inject",
+    "z": "t03",
+    "name": "p01 ON（試し）",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "innov2026-3/p01/call",
+    "payload": "ON",
+    "payloadType": "str",
+    "x": 160,
+    "y": 420,
+    "wires": [
+      [
+        "s03"
+      ]
+    ]
+  },
+  {
+    "id": "k02",
+    "type": "inject",
+    "z": "t03",
+    "name": "p02 ON（試し）",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "innov2026-3/p02/call",
+    "payload": "ON",
+    "payloadType": "str",
+    "x": 160,
+    "y": 460,
+    "wires": [
+      [
+        "s03"
+      ]
+    ]
+  },
+  {
+    "id": "k03",
+    "type": "inject",
+    "z": "t03",
+    "name": "p03 ON（試し）",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "innov2026-3/p03/call",
+    "payload": "ON",
+    "payloadType": "str",
+    "x": 160,
+    "y": 500,
+    "wires": [
+      [
+        "s03"
+      ]
+    ]
+  },
+  {
+    "id": "k04",
+    "type": "inject",
+    "z": "t03",
+    "name": "p04 ON（試し）",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "innov2026-3/p04/call",
+    "payload": "ON",
+    "payloadType": "str",
+    "x": 160,
+    "y": 540,
+    "wires": [
+      [
+        "s03"
+      ]
+    ]
+  },
+  {
+    "id": "k05",
+    "type": "inject",
+    "z": "t03",
+    "name": "p05 ON（試し）",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "innov2026-3/p05/call",
+    "payload": "ON",
+    "payloadType": "str",
+    "x": 160,
+    "y": 580,
+    "wires": [
+      [
+        "s03"
+      ]
+    ]
+  },
+  {
+    "id": "bk_venue",
+    "type": "mqtt-broker",
+    "name": "会場実習",
+    "broker": "mqtt.m5stack.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]
