@@ -51,21 +51,34 @@ M5StickC（送信） ──▶ mqtt.m5stack.com ──▶ 自分のPCの Node-RE
 7. 右上の［デプロイ］を押します。`mqtt in` の下に緑の■「接続済」が出れば準備完了です。
 8. 右側のサイドバーで、虫のマークのボタンを押してデバッグ欄を開きます。
 
-## ② M5StickCで送信（UIFlow 1）
+## ② M5StickCで送信（UIFlow 1 のブロック）
 
-1. このリポジトリの [01_mqtt_publish.py](01_mqtt_publish.py) を開き、右上のコピーボタンでコードを全部コピーします。
-2. UIFlow 1 で自分の M5StickC につなぎ、Python の画面を開きます。
-3. もとの内容を消して、コピーしたコードを貼り付けます。
-4. 6行目を自分の参加者番号に変えます。
+1. このリポジトリの [01_mqtt_publish.m5f](01_mqtt_publish.m5f) を開き、右上のダウンロードボタン（Download raw file）でPCに保存します。
+2. UIFlow 1 で自分の M5StickC につなぎます。
+3. UIFlow 1 のメニューの［開く］（Open）で、保存した `01_mqtt_publish.m5f` を選びます。ブロックが表示されます。
+4. 「Setup」のすぐ下にある、次のブロックの `p01` を自分の参加者番号に変えます。
 
-   ```python
-   PARTICIPANT = 'p03'
+   ```
+   PARTICIPANT を "p01" にする   →   PARTICIPANT を "p03" にする
    ```
 
-   変えるのはこの1か所だけです。クライアントIDとトピックは、この番号から自動で作られます。
+   変えるのはこの1か所だけです。クライアントIDとトピックは、この番号からブロックで組み立てられます。
 5. ［Run］を押します。
 
 Wi-Fi は、本体で接続済みの前提です。
+
+ブロックの中身（上から順に）：
+
+| ブロック | 内容 |
+|---|---|
+| Setup | `PARTICIPANT` ＝ `p01`（ここだけ変える） |
+| | `CLIENT_ID` ＝ `innov2026-3-` ＋ `PARTICIPANT` ＋ `-m5` |
+| | `TOPIC` ＝ `innov2026-3/` ＋ `PARTICIPANT` ＋ `/test` |
+| | `n` ＝ `0` |
+| | MQTTの設定：クライアントID `CLIENT_ID`、サーバー `mqtt.m5stack.com`、ポート `1883`、ユーザー名・パスワード空欄、keepalive `300` → MQTT開始 |
+| Loop | `TOPIC` に `hello: ` ＋ `n` を送信（QoS 0） → label0 に `pub: ` ＋ `n` を表示 → 1秒待つ → `n` を1増やす |
+
+※ UIFlow 1 では、Python の画面からブロックの画面には戻せません。ブロックで見るときは、この `.m5f` を［開く］で読み込みます。
 
 ## ③ 両方の画面で確認
 
@@ -84,7 +97,7 @@ Wi-Fi は、本体で接続済みの前提です。
 
 - `mqtt in` の下が「接続済」になっているか（「切断」「接続中」なら、サーバ・ポート・TLSのチェックを見直す）。
 - M5StickC と Node-RED のトピックが、1文字も違わずに同じか（`innov2026-3/p03/test`。番号、`/` の数、大文字・小文字）。
-- ほかの参加者とクライアントIDが重なっていないか（`PARTICIPANT` を変え忘れて `p01` のままになっていないか）。
+- ほかの参加者とクライアントIDが重なっていないか（`PARTICIPANT` のブロックを変え忘れて `p01` のままになっていないか）。
 - ［デプロイ］を押したか。`debug` ノードの右の四角が有効（濃い色）になっているか。
 
 ## 注意
@@ -96,4 +109,4 @@ Wi-Fi は、本体で接続済みの前提です。
 
 | ファイル | 内容 |
 |---|---|
-| [01_mqtt_publish.py](01_mqtt_publish.py) | M5StickC（UIFlow 1）用の送信コード。冒頭の `PARTICIPANT` だけを変えて使う |
+| [01_mqtt_publish.m5f](01_mqtt_publish.m5f) | M5StickC（UIFlow 1）用のブロックのプロジェクト。UIFlow 1 の［開く］で読み込み、`PARTICIPANT` だけを変えて使う |
