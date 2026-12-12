@@ -1,0 +1,308 @@
+[
+  {
+    "id": "t05",
+    "type": "tab",
+    "label": "05 発展B 温度による判定・通知",
+    "disabled": false,
+    "info": "28℃以上になったら1回だけ通知。28℃は講座用の練習基準。センサーの経路とテストの経路は、別々の function（別々の記憶）なので干渉しない。"
+  },
+  {
+    "id": "c05",
+    "type": "comment",
+    "z": "t05",
+    "name": "センサーの経路：トピックの p01 を自分の番号に変える（取り出し方は発展Aと同じ）",
+    "info": "",
+    "x": 360,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "i05",
+    "type": "mqtt in",
+    "z": "t05",
+    "name": "",
+    "topic": "innov2026-3/p01/env",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "bk_venue",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "j05"
+      ]
+    ]
+  },
+  {
+    "id": "j05",
+    "type": "json",
+    "z": "t05",
+    "name": "JSON文字列→オブジェクト",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 380,
+    "y": 100,
+    "wires": [
+      [
+        "h05"
+      ]
+    ]
+  },
+  {
+    "id": "h05",
+    "type": "change",
+    "z": "t05",
+    "name": "温度だけを取り出す",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.temperature_c",
+        "tot": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 610,
+    "y": 100,
+    "wires": [
+      [
+        "a05"
+      ]
+    ]
+  },
+  {
+    "id": "a05",
+    "type": "function",
+    "z": "t05",
+    "name": "28℃以上で1回だけ通知（センサー）",
+    "func": "// 発展B：28℃以上になったら1回だけ通知する（28℃は講座用の練習基準）\nconst LIMIT = 28;\nconst t = Number(msg.payload);\nif (!Number.isFinite(t)) {\n    node.warn(\"温度が数値ではありません: \" + msg.payload);\n    return null;\n}\nlet notified = context.get(\"notified\") || false;   // 通知済みかどうかを覚えておく\nif (t >= LIMIT) {\n    if (!notified) {\n        context.set(\"notified\", true);\n        node.status({ fill: \"red\", shape: \"dot\", text: \"通知 \" + t + \"℃\" });\n        msg.temperature_c = t;\n        msg.payload = \"温度が \" + t + \"℃ になりました（基準 \" + LIMIT + \"℃ 以上）\";\n        return msg;                                  // 1回だけ通知\n    }\n    node.status({ fill: \"red\", shape: \"ring\", text: \"通知済み（継続中）\" + t + \"℃\" });\n    return null;                                     // 継続中は通知しない\n}\nif (notified) context.set(\"notified\", false);        // 基準未満に戻ったら解除\nnode.status({ fill: \"green\", shape: \"dot\", text: \"基準未満 \" + t + \"℃\" });\nreturn null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 870,
+    "y": 100,
+    "wires": [
+      [
+        "n05"
+      ]
+    ]
+  },
+  {
+    "id": "n05",
+    "type": "debug",
+    "z": "t05",
+    "name": "通知（センサー）",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1130,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "c05b",
+    "type": "comment",
+    "z": "t05",
+    "name": "テストの経路：27→29→30→27→29 の順に押すと、通知は2回（数値で入力）",
+    "info": "",
+    "x": 360,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "t05_27",
+    "type": "inject",
+    "z": "t05",
+    "name": "27℃",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "27",
+    "payloadType": "num",
+    "x": 150,
+    "y": 260,
+    "wires": [
+      [
+        "a05t"
+      ]
+    ]
+  },
+  {
+    "id": "t05_28",
+    "type": "inject",
+    "z": "t05",
+    "name": "28℃",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "28",
+    "payloadType": "num",
+    "x": 150,
+    "y": 310,
+    "wires": [
+      [
+        "a05t"
+      ]
+    ]
+  },
+  {
+    "id": "t05_29",
+    "type": "inject",
+    "z": "t05",
+    "name": "29℃",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "29",
+    "payloadType": "num",
+    "x": 150,
+    "y": 360,
+    "wires": [
+      [
+        "a05t"
+      ]
+    ]
+  },
+  {
+    "id": "t05_30",
+    "type": "inject",
+    "z": "t05",
+    "name": "30℃",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "30",
+    "payloadType": "num",
+    "x": 150,
+    "y": 410,
+    "wires": [
+      [
+        "a05t"
+      ]
+    ]
+  },
+  {
+    "id": "a05t",
+    "type": "function",
+    "z": "t05",
+    "name": "28℃以上で1回だけ通知（テスト）",
+    "func": "// 発展B：28℃以上になったら1回だけ通知する（28℃は講座用の練習基準）\nconst LIMIT = 28;\nconst t = Number(msg.payload);\nif (!Number.isFinite(t)) {\n    node.warn(\"温度が数値ではありません: \" + msg.payload);\n    return null;\n}\nlet notified = context.get(\"notified\") || false;   // 通知済みかどうかを覚えておく\nif (t >= LIMIT) {\n    if (!notified) {\n        context.set(\"notified\", true);\n        node.status({ fill: \"red\", shape: \"dot\", text: \"通知 \" + t + \"℃\" });\n        msg.temperature_c = t;\n        msg.payload = \"温度が \" + t + \"℃ になりました（基準 \" + LIMIT + \"℃ 以上）\";\n        return msg;                                  // 1回だけ通知\n    }\n    node.status({ fill: \"red\", shape: \"ring\", text: \"通知済み（継続中）\" + t + \"℃\" });\n    return null;                                     // 継続中は通知しない\n}\nif (notified) context.set(\"notified\", false);        // 基準未満に戻ったら解除\nnode.status({ fill: \"green\", shape: \"dot\", text: \"基準未満 \" + t + \"℃\" });\nreturn null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 470,
+    "y": 335,
+    "wires": [
+      [
+        "n05t"
+      ]
+    ]
+  },
+  {
+    "id": "n05t",
+    "type": "debug",
+    "z": "t05",
+    "name": "通知（テスト）",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 740,
+    "y": 335,
+    "wires": []
+  },
+  {
+    "id": "c05c",
+    "type": "comment",
+    "z": "t05",
+    "name": "応用：通知先を debug から Slack／Teams などに変える（Webhook URL はフローや GitHub に書かない）",
+    "info": "",
+    "x": 420,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "bk_venue",
+    "type": "mqtt-broker",
+    "name": "会場実習",
+    "broker": "mqtt.m5stack.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  }
+]

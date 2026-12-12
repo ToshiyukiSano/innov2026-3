@@ -1,0 +1,312 @@
+[
+  {
+    "id": "t04",
+    "type": "tab",
+    "label": "04 発展A 温度のリアルタイムグラフ",
+    "disabled": false,
+    "info": "トピックの p01 を自分の番号に変える。グラフは http://localhost:1880/dashboard（Node-RED Dashboard 2.0 が必要）。"
+  },
+  {
+    "id": "c04",
+    "type": "comment",
+    "z": "t04",
+    "name": "発展A：トピックの p01 を自分の番号に変える（03_call_env3.m5f が5秒ごとに送る）",
+    "info": "",
+    "x": 330,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "i04",
+    "type": "mqtt in",
+    "z": "t04",
+    "name": "",
+    "topic": "innov2026-3/p01/env",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "bk_venue",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "j04",
+        "d04a"
+      ]
+    ]
+  },
+  {
+    "id": "k04",
+    "type": "inject",
+    "z": "t04",
+    "name": "試し：26.4℃",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"temperature_c\":26.4}",
+    "payloadType": "str",
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "j04",
+        "d04a"
+      ]
+    ]
+  },
+  {
+    "id": "d04a",
+    "type": "debug",
+    "z": "t04",
+    "name": "① 受信直後（文字列）",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 440,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "j04",
+    "type": "json",
+    "z": "t04",
+    "name": "JSON文字列→オブジェクト",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 430,
+    "y": 180,
+    "wires": [
+      [
+        "h04",
+        "d04b"
+      ]
+    ]
+  },
+  {
+    "id": "d04b",
+    "type": "debug",
+    "z": "t04",
+    "name": "② JSON変換後",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "h04",
+    "type": "change",
+    "z": "t04",
+    "name": "温度だけを取り出す",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.temperature_c",
+        "tot": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 700,
+    "y": 220,
+    "wires": [
+      [
+        "u04",
+        "d04c"
+      ]
+    ]
+  },
+  {
+    "id": "d04c",
+    "type": "debug",
+    "z": "t04",
+    "name": "③ 取り出した温度",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 980,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "u04",
+    "type": "ui-chart",
+    "z": "t04",
+    "group": "ui_group_innov",
+    "name": "温度グラフ",
+    "label": "温度（℃）",
+    "order": 1,
+    "chartType": "line",
+    "category": "温度",
+    "categoryType": "str",
+    "xAxisLabel": "時刻",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "yAxisLabel": "℃",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "",
+    "ymax": "",
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 5,
+    "className": "",
+    "interpolation": "linear",
+    "x": 960,
+    "y": 260,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "bk_venue",
+    "type": "mqtt-broker",
+    "name": "会場実習",
+    "broker": "mqtt.m5stack.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ui_base_innov",
+    "type": "ui-base",
+    "name": "Dashboard",
+    "path": "/dashboard",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "navigationStyle": "default",
+    "titleBarStyle": "default"
+  },
+  {
+    "id": "ui_theme_innov",
+    "type": "ui-theme",
+    "name": "Default",
+    "colors": {
+      "surface": "#ffffff",
+      "primary": "#0094CE",
+      "bgPage": "#eeeeee",
+      "groupBg": "#ffffff",
+      "groupOutline": "#cccccc"
+    },
+    "sizes": {
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "ui_page_innov",
+    "type": "ui-page",
+    "name": "温度",
+    "ui": "ui_base_innov",
+    "path": "/temp",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "ui_theme_innov",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "ui_group_innov",
+    "type": "ui-group",
+    "name": "ENV III の温度",
+    "page": "ui_page_innov",
+    "width": "6",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  }
+]
