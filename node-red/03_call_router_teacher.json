@@ -4,7 +4,7 @@
     "type": "tab",
     "label": "03 呼出を担当ランプへ振り分け（講師PC）",
     "disabled": false,
-    "info": "受講者の呼出 innov2026-3/pNN/call を、担当ランプ innov2026-3/relayNN/chN/set へ。講師用の ON／OFF ボタン（inject）は switch に直接入る。"
+    "info": "受講者の呼出 innov2026-3/p01〜p05/call を、担当ランプ innov2026-3/relayNN/chN/set へ。講師用の ON／OFF ボタン（inject）は switch に直接入る。"
   },
   {
     "id": "c03",

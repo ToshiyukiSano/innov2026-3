@@ -11,7 +11,7 @@ PARTICIPANT = None
 CLIENT_ID = None
 TOPIC_CALL = None
 
-label0 = M5TextBox(4, 10, "p01", lcd.FONT_Default, 0xFFFFFF, rotate=0)
+label0 = M5TextBox(4, 10, "pxx", lcd.FONT_Default, 0xFFFFFF, rotate=0)
 label1 = M5TextBox(4, 50, "start", lcd.FONT_Default, 0xFFFFFF, rotate=0)
 
 
@@ -31,7 +31,7 @@ def buttonB_wasPressed():
 btnB.wasPressed(buttonB_wasPressed)
 
 
-PARTICIPANT = 'p01'                                   # ← ここだけ自分の番号に変える
+PARTICIPANT = 'pxx'                                   # ← pxx を自分の番号（p01〜p05）に変える
 CLIENT_ID = (str('innov2026-3-') + str((str(PARTICIPANT) + str('-m5'))))
 TOPIC_CALL = (str('innov2026-3/') + str((str(PARTICIPANT) + str('/call'))))
 m5mqtt = M5mqtt(CLIENT_ID, 'mqtt.m5stack.com', 1883, '', '', 300)

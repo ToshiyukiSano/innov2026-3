@@ -4,13 +4,13 @@
     "type": "tab",
     "label": "04 発展A 温度のリアルタイムグラフ",
     "disabled": false,
-    "info": "トピックの p01 を自分の番号に変える。グラフは http://localhost:1880/dashboard（Node-RED Dashboard 2.0 が必要）。"
+    "info": "トピックの pxx を自分の参加者番号（p01〜p05）に変える。グラフは http://localhost:1880/dashboard（Node-RED Dashboard 2.0 が必要）。"
   },
   {
     "id": "c04",
     "type": "comment",
     "z": "t04",
-    "name": "発展A：トピックの p01 を自分の番号に変える（03_call_env3.m5f が5秒ごとに送る）",
+    "name": "【重要】発展A：トピックの pxx を自分の番号に変える（03_call_env3.m5f が5秒ごとに送る）",
     "info": "",
     "x": 330,
     "y": 40,
@@ -21,7 +21,7 @@
     "type": "mqtt in",
     "z": "t04",
     "name": "",
-    "topic": "innov2026-3/p01/env",
+    "topic": "innov2026-3/pxx/env",
     "qos": "0",
     "datatype": "utf8",
     "broker": "bk_venue",

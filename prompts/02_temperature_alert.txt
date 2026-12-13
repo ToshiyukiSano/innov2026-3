@@ -1,7 +1,7 @@
 第3回 発展B 温度による判定・通知の相談プロンプト（コピーして使う）
 
 【使う前に】
-・pXX を自分の参加者番号（p01〜p05）に変える。
+・pxx を自分の参加者番号（p01〜p05）に変える。
 ・Webhook URL、トークン、パスワードなどの秘密情報は書かない。通知先は、まず debug ノードにする。
 ・AIの答えは、テスト用の inject（27・28・29・30℃）で必ず確かめる。
 ・完成見本は node-red/05_B_temperature_alert.json。
@@ -11,7 +11,7 @@
 Node-RED で、M5StickC＋ENV III から届く温度を判定して通知する処理を作りたいです。相談に乗ってください。
 
 【いまの状態】
-・mqtt in でトピック innov2026-3/pXX/env を購読している（ブローカー mqtt.m5stack.com:1883、TLSなし）。
+・mqtt in でトピック innov2026-3/pxx/env を購読している（ブローカー mqtt.m5stack.com:1883、TLSなし）。
 ・届く内容は JSON 文字列 {"temperature_c":26.4}（約5秒ごと）。
 ・json ノードでオブジェクトにし、change ノードで msg.payload.temperature_c を msg.payload に入れ直している。
   そのあとの msg.payload は数値（例：26.4）。

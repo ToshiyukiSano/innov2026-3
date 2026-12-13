@@ -101,16 +101,27 @@ innov2026-3/
 
 ## 参加者が変更する箇所
 
-参加者番号は講師が割り当てます（p01〜p05）。**p03 は説明用の例です。全員が p03 にしないでください。**
+> **【重要】教材の `pxx` を自分の参加者番号に変更してください。** `pxx` のままでは動きません。
 
-| ファイル | 変更する箇所 | 例（参加者03） |
-|---|---|---|
-| 01・02・03 の .m5f | 「Setup」のすぐ下の `PARTICIPANT を "p01" にする` の `p01` | `p03` |
-| node-red/01_receive_hello.json | `mqtt in` のトピックの `p01` | `innov2026-3/p03/test` |
-| node-red/02_lamp_on_off.json | `mqtt out` のトピック（担当ランプ） | `innov2026-3/relay01/ch3/set` |
-| node-red/04・05 | `mqtt in` のトピックの `p01` | `innov2026-3/p03/env` |
+配布する教材では、参加者番号を設定する箇所がすべて `pxx` になっています。実習を始める前に、講師から割り当てられた自分の参加者番号に変更します。
 
-.m5f では `PARTICIPANT` を変えると、次の値がブロックで自動的に組み立てられます。
+| 参加者番号 | 1番 | 2番 | 3番 | 4番 | 5番 |
+|---|---|---|---|---|---|
+| 設定値 | `p01` | `p02` | `p03` | `p04` | `p05` |
+
+- `p` は小文字、数字は2桁（`p3` ではなく `p03`）
+- `pxx` のまま実行しない
+- 送信側（M5StickC）と受信側（Node-RED）の参加者番号を一致させる
+
+| ファイル | 変更する箇所 | 変更前 | 変更後（参加者03の場合の例） |
+|---|---|---|---|
+| 01・02・03 の .m5f | 「Setup」のすぐ下の `PARTICIPANT` | `pxx` | `p03` |
+| node-red/01_receive_hello.json | `mqtt in` のトピック | `innov2026-3/pxx/test` | `innov2026-3/p03/test` |
+| node-red/04・05 | `mqtt in` のトピック | `innov2026-3/pxx/env` | `innov2026-3/p03/env` |
+| prompts/01・02・03 | プロンプト内の `pxx` | `pxx` | `p03` |
+| node-red/02_lamp_on_off.json | `mqtt out` のトピック（担当ランプ。参加者番号ではなく、下の担当ランプの表で決める） | `innov2026-3/relay01/ch1/set` | `innov2026-3/relay01/ch3/set` |
+
+.m5f では **`PARTICIPANT` だけを変更すればよく**、次の値はブロックで自動的に組み立てられます（クライアントIDやトピックを直接書き換える必要はありません）。
 
 | 値 | 組み立て方 | 参加者03の場合 |
 |---|---|---|
@@ -119,28 +130,28 @@ innov2026-3/
 | TOPIC_CALL（02・03） | `innov2026-3/` ＋ PARTICIPANT ＋ `/call` | `innov2026-3/p03/call` |
 | TOPIC_ENV（03） | `innov2026-3/` ＋ PARTICIPANT ＋ `/env` | `innov2026-3/p03/env` |
 
-同じクライアントIDの機器が2台つながると、先に接続していた機器の接続が切れることがあります。必ず自分の番号にしてください。
+同じクライアントIDの機器が2台つながると、先に接続していた機器の接続が切れることがあります。`pxx` のまま全員が実行すると、全員が同じクライアントID（`innov2026-3-pxx-m5`）になり、互いに接続を切り合います。必ず自分の番号にしてください。
 
-接続設定（共通）：ブローカー `mqtt.m5stack.com`、ポート `1883`、TLS なし、ユーザー名・パスワードなし、QoS `0`。PC の Node-RED のクライアントIDは空欄でよい（指定する場合は `innov2026-3-p03-pc` のように `-pc` を付ける）。
+接続設定（共通）：ブローカー `mqtt.m5stack.com`、ポート `1883`、TLS なし、ユーザー名・パスワードなし、QoS `0`。PC の Node-RED のクライアントIDは空欄でよい（指定する場合は `innov2026-3-pxx-pc` の `pxx` を自分の番号にする。参加者03なら `innov2026-3-p03-pc`）。
 
 ## MQTTトピックの一覧
 
 | 用途 | トピック | 内容（Payload） | 送る機器 → 受ける機器 |
 |---|---|---|---|
-| ① 通信確認 | `innov2026-3/pXX/test` | `hello: 7` など | 受講者の M5StickC（01）→ 受講者の Node-RED |
-| ② 呼出ボタン | `innov2026-3/pXX/call` | `ON`／`OFF` | 受講者の M5StickC（02・03）→ 講師PCの Node-RED |
-| ③ 温度測定 | `innov2026-3/pXX/env` | `{"temperature_c":26.4}`（JSON、温度は数値） | 受講者の M5StickC（03）→ 受講者の Node-RED（発展A・B） |
+| ① 通信確認 | `innov2026-3/pxx/test` | `hello: 7` など | 受講者の M5StickC（01）→ 受講者の Node-RED |
+| ② 呼出ボタン | `innov2026-3/pxx/call` | `ON`／`OFF` | 受講者の M5StickC（02・03）→ 講師PCの Node-RED |
+| ③ 温度測定 | `innov2026-3/pxx/env` | `{"temperature_c":26.4}`（JSON、温度は数値） | 受講者の M5StickC（03）→ 受講者の Node-RED（発展A・B） |
 | 講師機への指示 | `innov2026-3/relay01/chN/set`、`innov2026-3/relay02/chN/set` | `ON`／`OFF`（QoS 0、保持しない） | Node-RED → 講師機①② |
 
 担当ランプ：p01→`relay01/ch1`、p02→`relay01/ch2`、p03→`relay01/ch3`、p04→`relay02/ch1`、p05→`relay02/ch2`
 
-前半の練習（自分のPCの中だけ）では、ブローカー `127.0.0.1:1883`（自分のPCの Mosquitto）とトピック `innov2026/p03/call` などを使います。
+前半の練習（自分のPCの中だけ）では、ブローカー `127.0.0.1:1883`（自分のPCの Mosquitto）を使います。練習では「1番」「3番」の2人分の呼出を区別するため、トピック `innov2026/p01/call`・`innov2026/p03/call` をスライドのとおりに入力します（この練習は自分の番号に変えなくてよい）。
 
 ## UIFlow 1 で .m5f を開く方法
 
 1. M5StickC に UIFlow 1 のファームウェアを書き込み（講師が MQTT 送信を確認した版は 1.12.0）、UIFlow 1（https://flow.m5stack.com/）に API KEY で接続します。
 2. UIFlow 1 のメニューの［開く］で、教材フォルダの `.m5f` を選びます。ブロックが表示されます。
-3. `PARTICIPANT` の `p01` を自分の番号に変えて［Run］。
+3. `PARTICIPANT` の `pxx` を自分の番号（例：参加者03なら `p03`）に変えて［Run］。
 
 ファームウェアの書き込みは、Web版の M5Burner（https://burner.m5stack.com/ 、インストール不要、Chrome か Edge で開く）か、デスクトップ版の M5Burner（https://docs.m5stack.com/en/download からダウンロード）で行います。PCの環境によってはWeb版がうまく動かないことがあります。そのときは時間をかけすぎず、デスクトップ版に切り替えてください。
 
@@ -170,32 +181,32 @@ innov2026-3/
 | 実習 | 使うファイル | 成功の判定 |
 |---|---|---|
 | 実習① 通信確認 | 01_mqtt_publish.m5f、node-red/01_receive_hello.json | PC のデバッグ欄に自分のトピックの `hello: 7`、`hello: 8`、… が届き、本体の `pub: 7` と番号がそろう |
-| 実習①の最後 保存 | — | `01_mqtt_publish_p03.m5f` と `01_mqtt_publish_p03.py`（自分の番号）がPCに保存され、UIFlow のタブを閉じていない |
+| 実習①の最後 保存 | — | `01_mqtt_publish_p03.m5f` と `01_mqtt_publish_p03.py`（参加者03の場合の例。自分の番号を付ける）がPCに保存され、UIFlow のタブを閉じていない |
 | 実習② ランプ | node-red/02_lamp_on_off.json | `ON` で講師席の自分の担当ランプが点き、`OFF` で消える |
 | 講師デモ④ 振り分け | node-red/03_call_router_teacher.json | 講師用ボタン p01〜p05 の ON／OFF で、担当ランプだけが点灯・消灯する |
-| AIワーク⑤ 呼出ボタン | prompts/01_button_call.txt（見本 02_call_buttons.m5f） | Aボタンで自分の担当ランプが点き、Bボタンで消える。講師PCの「届いた呼出」に `innov2026-3/pXX/call` の ON／OFF が出る |
+| AIワーク⑤ 呼出ボタン | prompts/01_button_call.txt（見本 02_call_buttons.m5f） | Aボタンで自分の担当ランプが点き、Bボタンで消える。講師PCの「届いた呼出」に `innov2026-3/pxx/call` の ON／OFF が出る |
 | 発展A 温度グラフ | 03_call_env3.m5f、node-red/04_A_temperature_chart.json | デバッグ欄に ①文字列 → ②オブジェクト → ③数値 の順に表示され、グラフに約5秒ごとに点が増える。センサーを手で温めると線が上がる |
 | 発展B 判定・通知 | prompts/02_temperature_alert.txt（見本 node-red/05_B_temperature_alert.json） | テスト用の inject を 27→29→30→27→29 の順に押すと、「通知（テスト）」が2回だけ出る |
 
 ### 実習① 通信確認（01_mqtt_publish.m5f）
 
-1. 受信側を先に準備：Node-RED で `mqtt in`（トピック `innov2026-3/p03/test`、ブローカー「会場実習」）→ `debug` を作るか、`node-red/01_receive_hello.json` を読み込んでトピックを自分の番号にする →［デプロイ］→「接続済」。
-2. UIFlow 1 の［開く］で `01_mqtt_publish.m5f` を読み込み、`PARTICIPANT` を自分の番号にして［Run］。
+1. 受信側を先に準備：Node-RED で `mqtt in`（トピック `innov2026-3/pxx/test` の `pxx` を自分の番号に。参加者03なら `innov2026-3/p03/test`。ブローカー「会場実習」）→ `debug` を作るか、`node-red/01_receive_hello.json` を読み込んでトピックを自分の番号にする →［デプロイ］→「接続済」。
+2. UIFlow 1 の［開く］で `01_mqtt_publish.m5f` を読み込み、`PARTICIPANT` の `pxx` を自分の番号にして［Run］。
 3. 両方の画面で番号がそろって増えることを確かめる。
 4. **後の実習で使うので保存しておく**：
-   - ① UIFlow 1 のプロジェクトを `.m5f` で保存（例：`01_mqtt_publish_p03.m5f`）
-   - ② ［Python］画面のコード全体をコピーしてメモ帳などに保存（例：`01_mqtt_publish_p03.py`）
+   - ① UIFlow 1 のプロジェクトを `.m5f` で保存（参加者03の場合の例：`01_mqtt_publish_p03.m5f`）
+   - ② ［Python］画面のコード全体をコピーしてメモ帳などに保存（参加者03の場合の例：`01_mqtt_publish_p03.py`）
    - ③ UIFlow のブラウザのタブは閉じない（AIワーク⑤で使う）
 
 ### AIワーク⑤ 呼出ボタン
 
-[prompts/01_button_call.txt](prompts/01_button_call.txt) をコピーし、`pXX` を自分の番号に、最後の行を実習①で保存したコードに置き換えてAIに渡します。AIの答えで動かないときは [prompts/03_fix_request.txt](prompts/03_fix_request.txt) で様子を伝えて直してもらいます。時間が足りないときは [02_call_buttons.m5f](02_call_buttons.m5f) を［開く］で読み込み、`PARTICIPANT` を変えて［Run］します。
+[prompts/01_button_call.txt](prompts/01_button_call.txt) をコピーし、`pxx` を自分の番号に、最後の行を実習①で保存したコードに置き換えてAIに渡します。AIの答えで動かないときは [prompts/03_fix_request.txt](prompts/03_fix_request.txt) で様子を伝えて直してもらいます。時間が足りないときは [02_call_buttons.m5f](02_call_buttons.m5f) を［開く］で読み込み、`PARTICIPANT` を変えて［Run］します。
 
 ### 発展A 温度のリアルタイムグラフ
 
 1. M5StickC の Grove ポート（ポートA）に ENV III をつなぐ。
-2. UIFlow 1 の［開く］で `03_call_env3.m5f` を読み込み、`PARTICIPANT` を自分の番号にして［Run］。本体に番号・温度（`T:26.4`）・最後のボタン操作（`call:ON`）が表示される。
-3. Node-RED に `node-red/04_A_temperature_chart.json` を読み込み、`mqtt in` のトピックの `p01` を自分の番号にして［デプロイ］。
+2. UIFlow 1 の［開く］で `03_call_env3.m5f` を読み込み、`PARTICIPANT` の `pxx` を自分の番号にして［Run］。本体に番号・温度（`T:26.4`）・最後のボタン操作（`call:ON`）が表示される。
+3. Node-RED に `node-red/04_A_temperature_chart.json` を読み込み、`mqtt in` のトピック `innov2026-3/pxx/env` の `pxx` を自分の番号にして［デプロイ］。
 4. デバッグ欄でデータの変化を見る。
 
 | 段階 | 中身 |
@@ -225,10 +236,10 @@ innov2026-3/
 |---|---|
 | `mqtt in` が「接続済」にならない | サーバ `mqtt.m5stack.com`、ポート `1883`、「TLSを使用」のチェックなし。会場のネットワークで 1883 番が使えるか（講師に確認） |
 | 本体の数字は増えるのにPCに届かない | トピックが1文字も違わずに同じか（番号、`/` の数、大文字・小文字）。［デプロイ］したか。debug が有効か |
-| 本体の接続が切れたりつながったりする | ほかの参加者とクライアントIDが重なっていないか（`PARTICIPANT` を変え忘れて `p01` のままになっていないか） |
+| 本体の接続が切れたりつながったりする | ほかの参加者とクライアントIDが重なっていないか（`PARTICIPANT` を変え忘れて `pxx` のままになっていないか） |
 | ランプが点かない | `mqtt out` のトピックが自分の担当ランプか。保持（Retain）が「しない」か。講師機の画面が `relay01 ready` か |
 | ボタンを押しても何も起きない（02・03） | 本体の表示が `call:ON` に変わるか。講師PCの「届いた呼出」に自分のトピックが出るか |
-| 温度が届かない（03） | ENV III がポートAにつながっているか。本体の `T:` の表示が変わるか。Node-RED のトピックが `innov2026-3/pXX/env` か |
+| 温度が届かない（03） | ENV III がポートAにつながっているか。本体の `T:` の表示が変わるか。Node-RED のトピックが `innov2026-3/pxx/env` か |
 | グラフが出ない | Dashboard 2.0 が入っているか。`http://localhost:1880/dashboard` を開いているか。③のデバッグが数値か |
 | M5Burner で書き込めない | Web版でうまくいかないときは、時間をかけずにデスクトップ版へ。ケーブル（データ通信用か）、ポート、ボーレートを下げる |
 | UIFlow で Python からブロックに戻せない | 実習①で保存した .m5f を［開く］で読み込み直す |

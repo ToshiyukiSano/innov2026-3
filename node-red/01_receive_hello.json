@@ -4,13 +4,13 @@
     "type": "tab",
     "label": "01 helloを受信",
     "disabled": false,
-    "info": "p01 を自分の番号に変えてからデプロイする。"
+    "info": "トピックの pxx を自分の参加者番号（p01〜p05）に変えてからデプロイする。pxx のままでは届かない。"
   },
   {
     "id": "c01",
     "type": "comment",
     "z": "t01",
-    "name": "トピックの p01 を自分の番号に変える",
+    "name": "【重要】トピックの pxx を自分の番号（例：参加者03なら p03）に変える",
     "info": "",
     "x": 210,
     "y": 40,
@@ -21,7 +21,7 @@
     "type": "mqtt in",
     "z": "t01",
     "name": "",
-    "topic": "innov2026-3/p01/test",
+    "topic": "innov2026-3/pxx/test",
     "qos": "0",
     "datatype": "auto-detect",
     "broker": "bk_venue",
