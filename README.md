@@ -73,8 +73,10 @@ innov2026-3/
 │   ├── 02_relay_receiver_relay01.m5f
 │   └── 02_relay_receiver_relay02.m5f
 ├── prompts/
+│   ├── README.md
 │   ├── 01_button_call.txt
-│   └── 02_temperature_alert.txt
+│   ├── 02_temperature_alert.txt
+│   └── 03_fix_request.txt
 └── reference/
     ├── 02_call_buttons.py
     └── 03_call_env3.py
@@ -94,6 +96,7 @@ innov2026-3/
 | [teacher/02_relay_receiver_relay02.m5f](teacher/02_relay_receiver_relay02.m5f) | 解説③・講師デモ④ | 講師機②。`relay02` の同じ内容 | 講師 |
 | [prompts/01_button_call.txt](prompts/01_button_call.txt) | AIワーク⑤ | AIに渡すプロンプト（呼出ボタンに変える） | 受講者 |
 | [prompts/02_temperature_alert.txt](prompts/02_temperature_alert.txt) | 発展B | AIに相談するプロンプト（温度の判定・通知） | 受講者 |
+| [prompts/03_fix_request.txt](prompts/03_fix_request.txt) | AIワーク⑤・発展B | AIの答えで動かないとき、様子を伝えて直してもらうプロンプト | 受講者 |
 | [reference/](reference) | 参考 | 02・03 と同じ処理を UIFlow 1 の Python で書いた参考（実機では未確認。教材は .m5f を使う） | 参考 |
 
 ## 参加者が変更する箇所
@@ -186,7 +189,7 @@ innov2026-3/
 
 ### AIワーク⑤ 呼出ボタン
 
-[prompts/01_button_call.txt](prompts/01_button_call.txt) をコピーし、`pXX` を自分の番号に、最後の行を実習①で保存したコードに置き換えてAIに渡します。AIの答えで動かないとき、時間が足りないときは [02_call_buttons.m5f](02_call_buttons.m5f) を［開く］で読み込み、`PARTICIPANT` を変えて［Run］します。
+[prompts/01_button_call.txt](prompts/01_button_call.txt) をコピーし、`pXX` を自分の番号に、最後の行を実習①で保存したコードに置き換えてAIに渡します。AIの答えで動かないときは [prompts/03_fix_request.txt](prompts/03_fix_request.txt) で様子を伝えて直してもらいます。時間が足りないときは [02_call_buttons.m5f](02_call_buttons.m5f) を［開く］で読み込み、`PARTICIPANT` を変えて［Run］します。
 
 ### 発展A 温度のリアルタイムグラフ
 
@@ -202,18 +205,19 @@ innov2026-3/
 | ③ change 処理後 | `msg.payload = 26.4`（数値） |
 | グラフ | 26.4℃ の点が追加される（直近10分を表示） |
 
-5. `http://localhost:1880/dashboard` でグラフを見る。センサーを手で温めて変化を見る。
+5. Dashboard を開く：［デプロイ］→ 右下のサイドバー切り替えボタンのうち棒グラフのアイコン（Dashboard 2.0）→［Open Dashboard］。ブラウザの新しいタブで開きます（初期設定なら `http://localhost:1880/dashboard` でも開けます）。
+6. 温度の折れ線グラフが、データが届くたびに更新されることを確かめる。ENV III を手で温め、温度が上がり、手を離すと徐々に戻ることを見る。
 
 センサーがなくても、フローの「試し：26.4℃」の inject で流れを確かめられます。
 
 ### 発展B 温度による判定・通知
 
-[prompts/02_temperature_alert.txt](prompts/02_temperature_alert.txt) で、ノード構成・条件分岐・覚えておく状態・テスト方法をAIに相談し、function ノードのコードを作ってもらいます。完成見本は `node-red/05_B_temperature_alert.json` です。
+[prompts/02_temperature_alert.txt](prompts/02_temperature_alert.txt) で、ノード構成・条件分岐・覚えておく状態・テスト方法をAIに相談し、function ノードのコードを作ってもらいます。完成見本は `node-red/05_B_temperature_alert.json` です。AIの答えで期待どおりにならないときは、[prompts/03_fix_request.txt](prompts/03_fix_request.txt) で、押した順番と通知が出た回数をそのまま伝えて直してもらいます。
 
 - 28℃以上になったら1回だけ通知し、28℃以上が続く間は繰り返さない。28℃未満に戻ったら通知済みを解除し、また28℃以上になったら通知する。**28℃は講座用の練習基準です。**
 - センサーの経路とテストの経路は、別々の function ノード（別々に状態を覚える）なので、センサーの値が届いていてもテストと干渉しません。
 - テスト：27→29→30→27→29 の順に押すと、通知は2回（29℃のとき2回）。
-- 通知先はまず debug ノード。Slack や Teams への通知は応用として、Webhook URL などの秘密情報はフローや GitHub に書かずに設定します。
+- 通知先は debug ノード。Slack や Microsoft Teams への通知は、講座では活用事例として紹介するだけです（実演・実習は行いません）。
 
 ## トラブルシューティング
 
@@ -235,6 +239,9 @@ innov2026-3/
 |---|---|
 | [prompts/01_button_call.txt](prompts/01_button_call.txt) | AIワーク⑤：実習①で動いたコードを、Aボタン ON／Bボタン OFF の呼出ボタンに変える |
 | [prompts/02_temperature_alert.txt](prompts/02_temperature_alert.txt) | 発展B：28℃以上で1回だけ通知する処理を相談する |
+| [prompts/03_fix_request.txt](prompts/03_fix_request.txt) | AIワーク⑤・発展B：AIの答えで動かないとき、期待した動きと実際の動きを伝えて直してもらう |
+
+コピーしやすい形で、[prompts/README.md](prompts/README.md) に全文と使い方をまとめています。
 
 AIには、Wi-Fi のパスワード、API KEY、Webhook URL などの秘密情報を入力しないでください。
 
